@@ -1,0 +1,23 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - name: The fixed app passes every test
+        run: pytest -v --build fixed --html=report.html --self-contained-html
+      - name: The tests catch all five faults
+        run: |
+          pytest --build faulty --tb=no -q > faulty.txt || true
+          cat faulty.txt
+          grep -q "5 failed, 2 passed" faulty.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-report
+          path: report.html
