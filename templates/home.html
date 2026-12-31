@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Harbour Bank</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1c2733}h1{font-size:1.5rem}h2{font-size:1.1rem;margin-top:1.6rem}table{border-collapse:collapse;width:100%}th,td{border:1px solid #c9d2db;padding:.4rem .6rem;text-align:left}th{background:#eef2f6}button{padding:.4rem .8rem;margin:.2rem .2rem .2rem 0}label{display:inline-block;margin:.3rem .8rem .3rem 0}[role=alert]{background:#fde8e8;border-left:4px solid #b42318;padding:.6rem .8rem}.note{color:#55636f;font-size:.9rem}</style></head><body>
+<h1>Harbour Bank: move to the new system</h1>
+<p class="note">Fictional bank, made-up customers. Practice build: {{ s.build }}.</p>
+{% if s.alert %}<p role="alert">{{ s.alert }}</p>{% endif %}
+<p>New system: <strong data-testid="live">{{ "Live" if s.live else "Not live" }}</strong></p>
+<table aria-label="Data centres"><thead><tr><th>Data centre</th><th>Tested</th><th>Customer page</th></tr></thead><tbody>
+{% for k, name in sites.items() %}<tr><td>{{ name }}</td><td>{{ "Yes" if s.tested[k] else "No" }}</td><td><a href="/{{ k }}/login">Sign in at {{ name }}</a></td></tr>{% endfor %}</tbody></table>
+<form method="post">
+<button formaction="/test/b">Mark Data centre B as tested</button>
+<button formaction="/go-live">Go live</button></form>
+<p><a href="/check">Compare the two data centres</a></p>
+</body></html>

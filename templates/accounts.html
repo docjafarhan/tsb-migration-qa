@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Your accounts</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1c2733}h1{font-size:1.5rem}h2{font-size:1.1rem;margin-top:1.6rem}table{border-collapse:collapse;width:100%}th,td{border:1px solid #c9d2db;padding:.4rem .6rem;text-align:left}th{background:#eef2f6}button{padding:.4rem .8rem;margin:.2rem .2rem .2rem 0}label{display:inline-block;margin:.3rem .8rem .3rem 0}[role=alert]{background:#fde8e8;border-left:4px solid #b42318;padding:.6rem .8rem}.note{color:#55636f;font-size:.9rem}</style></head><body>
+<h1>Welcome, {{ name }}</h1><p class="note">Served by {{ site }}</p>
+<table aria-label="Accounts"><thead><tr><th>Name</th><th>Account</th><th>Balance</th></tr></thead><tbody>
+{% for r in rows %}<tr data-testid="account"><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>{% endfor %}</tbody></table>
+</body></html>
